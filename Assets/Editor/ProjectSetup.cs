@@ -1,13 +1,9 @@
 using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
-using UnityEngine.SceneManagement;
 
-[InitializeOnLoad]
 public class ProjectSetup
 {
-    static ProjectSetup() { EnsureSetup(); }
-
     static void EnsureSetup()
     {
         PlayerSettings.companyName = "Game";
@@ -32,6 +28,7 @@ public class ProjectSetup
             gm.AddComponent<Game>();
 
             EditorSceneManager.SaveScene(scene, scenePath);
+            AssetDatabase.Refresh();
         }
 
         EditorBuildSettings.scenes = new[] { new EditorBuildSettingsScene(scenePath, true) };
